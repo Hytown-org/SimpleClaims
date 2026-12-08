@@ -124,7 +124,7 @@ public class CustomImageBuilder {
         var sections = new CompletableFuture<?>[ChunkUtil.HEIGHT_SECTIONS];
         for (int sectionY = 0; sectionY < ChunkUtil.HEIGHT_SECTIONS; sectionY++) {
             final int y = sectionY;
-            sections[y] = chunkStore.getChunkSectionReferenceAsync(this.blockChunk.getX(), y, this.blockChunk.getZ())
+            sections[y] = chunkStore.getChunkSectionReferenceAsync(ChunkUtil.xOfChunkIndex(this.index), y, ChunkUtil.zOfChunkIndex(this.index))
                 .thenAcceptAsync(sectionRef -> {
                     if (sectionRef == null || !sectionRef.isValid()) return;
                     var store = sectionRef.getStore();
@@ -152,7 +152,7 @@ public class CustomImageBuilder {
 
     @Nonnull
     private CompletableFuture<CustomImageBuilder> sampleNeighborsSync() {
-        CompletableFuture<Void> north = this.world.getChunkStore().getChunkReferenceAsync(ChunkUtil.indexChunk(this.blockChunk.getX(), this.blockChunk.getZ() - 1)).thenAcceptAsync((ref) -> {
+        CompletableFuture<Void> north = this.world.getChunkStore().getChunkReferenceAsync(ChunkUtil.indexChunk(ChunkUtil.xOfChunkIndex(this.index), ChunkUtil.zOfChunkIndex(this.index) - 1)).thenAcceptAsync((ref) -> {
             if (ref != null && ref.isValid()) {
                 HeightmapColumn heightmapColumn = ref.getStore().getComponentConcurrent(ref, HeightmapColumn.getComponentType());
                 if (heightmapColumn == null) return;
@@ -165,7 +165,7 @@ public class CustomImageBuilder {
 
             }
         });
-        CompletableFuture<Void> south = this.world.getChunkStore().getChunkReferenceAsync(ChunkUtil.indexChunk(this.blockChunk.getX(), this.blockChunk.getZ() + 1)).thenAcceptAsync((ref) -> {
+        CompletableFuture<Void> south = this.world.getChunkStore().getChunkReferenceAsync(ChunkUtil.indexChunk(ChunkUtil.xOfChunkIndex(this.index), ChunkUtil.zOfChunkIndex(this.index) + 1)).thenAcceptAsync((ref) -> {
             if (ref != null && ref.isValid()) {
                 HeightmapColumn heightmapColumn = ref.getStore().getComponentConcurrent(ref, HeightmapColumn.getComponentType());
                 if (heightmapColumn == null) return;
@@ -179,7 +179,7 @@ public class CustomImageBuilder {
 
             }
         });
-        CompletableFuture<Void> west = this.world.getChunkStore().getChunkReferenceAsync(ChunkUtil.indexChunk(this.blockChunk.getX() - 1, this.blockChunk.getZ())).thenAcceptAsync((ref) -> {
+        CompletableFuture<Void> west = this.world.getChunkStore().getChunkReferenceAsync(ChunkUtil.indexChunk(ChunkUtil.xOfChunkIndex(this.index) - 1, ChunkUtil.zOfChunkIndex(this.index))).thenAcceptAsync((ref) -> {
             if (ref != null && ref.isValid()) {
                 HeightmapColumn heightmapColumn = ref.getStore().getComponentConcurrent(ref, HeightmapColumn.getComponentType());
                 if (heightmapColumn == null) return;
@@ -192,7 +192,7 @@ public class CustomImageBuilder {
 
             }
         });
-        CompletableFuture<Void> east = this.world.getChunkStore().getChunkReferenceAsync(ChunkUtil.indexChunk(this.blockChunk.getX() + 1, this.blockChunk.getZ())).thenAcceptAsync((ref) -> {
+        CompletableFuture<Void> east = this.world.getChunkStore().getChunkReferenceAsync(ChunkUtil.indexChunk(ChunkUtil.xOfChunkIndex(this.index) + 1, ChunkUtil.zOfChunkIndex(this.index))).thenAcceptAsync((ref) -> {
             if (ref != null && ref.isValid()) {
                 HeightmapColumn heightmapColumn = ref.getStore().getComponentConcurrent(ref, HeightmapColumn.getComponentType());
                 if (heightmapColumn == null) return;
@@ -205,7 +205,7 @@ public class CustomImageBuilder {
 
             }
         });
-        CompletableFuture<Void> northeast = this.world.getChunkStore().getChunkReferenceAsync(ChunkUtil.indexChunk(this.blockChunk.getX() + 1, this.blockChunk.getZ() - 1)).thenAcceptAsync((ref) -> {
+        CompletableFuture<Void> northeast = this.world.getChunkStore().getChunkReferenceAsync(ChunkUtil.indexChunk(ChunkUtil.xOfChunkIndex(this.index) + 1, ChunkUtil.zOfChunkIndex(this.index) - 1)).thenAcceptAsync((ref) -> {
             if (ref != null && ref.isValid()) {
                 HeightmapColumn heightmapColumn = ref.getStore().getComponentConcurrent(ref, HeightmapColumn.getComponentType());
                 if (heightmapColumn == null) return;
@@ -214,7 +214,7 @@ public class CustomImageBuilder {
                 this.neighborHeightSamples[0] = (short) heightmapColumn.getHeight(x, z);
             }
         });
-        CompletableFuture<Void> northwest = this.world.getChunkStore().getChunkReferenceAsync(ChunkUtil.indexChunk(this.blockChunk.getX() - 1, this.blockChunk.getZ() - 1)).thenAcceptAsync((ref) -> {
+        CompletableFuture<Void> northwest = this.world.getChunkStore().getChunkReferenceAsync(ChunkUtil.indexChunk(ChunkUtil.xOfChunkIndex(this.index) - 1, ChunkUtil.zOfChunkIndex(this.index) - 1)).thenAcceptAsync((ref) -> {
             if (ref != null && ref.isValid()) {
                 HeightmapColumn heightmapColumn = ref.getStore().getComponentConcurrent(ref, HeightmapColumn.getComponentType());
                 if (heightmapColumn == null) return;
@@ -223,7 +223,7 @@ public class CustomImageBuilder {
                 this.neighborHeightSamples[this.sampleWidth + 1] = (short) heightmapColumn.getHeight(x, z);
             }
         });
-        CompletableFuture<Void> southeast = this.world.getChunkStore().getChunkReferenceAsync(ChunkUtil.indexChunk(this.blockChunk.getX() + 1, this.blockChunk.getZ() + 1)).thenAcceptAsync((ref) -> {
+        CompletableFuture<Void> southeast = this.world.getChunkStore().getChunkReferenceAsync(ChunkUtil.indexChunk(ChunkUtil.xOfChunkIndex(this.index) + 1, ChunkUtil.zOfChunkIndex(this.index) + 1)).thenAcceptAsync((ref) -> {
             if (ref != null && ref.isValid()) {
                 HeightmapColumn heightmapColumn = ref.getStore().getComponentConcurrent(ref, HeightmapColumn.getComponentType());
                 if (heightmapColumn == null) return;
@@ -232,7 +232,7 @@ public class CustomImageBuilder {
                 this.neighborHeightSamples[(this.sampleHeight + 1) * (this.sampleWidth + 2) + this.sampleWidth + 1] = (short) heightmapColumn.getHeight(x, z);
             }
         });
-        CompletableFuture<Void> southwest = this.world.getChunkStore().getChunkReferenceAsync(ChunkUtil.indexChunk(this.blockChunk.getX() - 1, this.blockChunk.getZ() + 1)).thenAcceptAsync((ref) -> {
+        CompletableFuture<Void> southwest = this.world.getChunkStore().getChunkReferenceAsync(ChunkUtil.indexChunk(ChunkUtil.xOfChunkIndex(this.index) - 1, ChunkUtil.zOfChunkIndex(this.index) + 1)).thenAcceptAsync((ref) -> {
             if (ref != null && ref.isValid()) {
                 HeightmapColumn heightmapColumn = ref.getStore().getComponentConcurrent(ref, HeightmapColumn.getComponentType());
                 if (heightmapColumn == null) return;
@@ -331,22 +331,22 @@ public class CustomImageBuilder {
         int minBlockZ = ChunkUtil.minBlock(chunkZ);
 
         // CUSTOM CODE
-        var claimedChunk = ClaimManager.getInstance().getChunk(this.world.getName(), this.blockChunk.getX(), this.blockChunk.getZ());
+        var claimedChunk = ClaimManager.getInstance().getChunk(this.world.getName(), ChunkUtil.xOfChunkIndex(this.index), ChunkUtil.zOfChunkIndex(this.index));
         PartyInfo partyInfo = null;
         if (claimedChunk != null) {
             partyInfo = ClaimManager.getInstance().getPartyById(claimedChunk.getPartyOwner());
         }
         var reservedChunk = Main.CONFIG.get().isEnablePerimeterReservation() && Main.CONFIG.get().isShowPerimeterReservationOnTheMap() ?
-                ClaimManager.getInstance().getReservedChunk(this.world.getName(), this.blockChunk.getX(), this.blockChunk.getZ()) : null;
+                ClaimManager.getInstance().getReservedChunk(this.world.getName(), ChunkUtil.xOfChunkIndex(this.index), ChunkUtil.zOfChunkIndex(this.index)) : null;
         PartyInfo reservedPartyInfo = null;
         if (reservedChunk != null) {
             reservedPartyInfo = ClaimManager.getInstance().getPartyById(reservedChunk.getReservedBy());
         }
         var nearbyChunks = new ChunkInfo[]{
-                ClaimManager.getInstance().getChunk(this.world.getName(), this.blockChunk.getX(), this.blockChunk.getZ() + 1), //NORTH
-                ClaimManager.getInstance().getChunk(this.world.getName(), this.blockChunk.getX(), this.blockChunk.getZ() - 1), //SOUTH
-                ClaimManager.getInstance().getChunk(this.world.getName(), this.blockChunk.getX() + 1, this.blockChunk.getZ()), //EAST
-                ClaimManager.getInstance().getChunk(this.world.getName(), this.blockChunk.getX() - 1, this.blockChunk.getZ()), //WEST
+                ClaimManager.getInstance().getChunk(this.world.getName(), ChunkUtil.xOfChunkIndex(this.index), ChunkUtil.zOfChunkIndex(this.index) + 1), //NORTH
+                ClaimManager.getInstance().getChunk(this.world.getName(), ChunkUtil.xOfChunkIndex(this.index), ChunkUtil.zOfChunkIndex(this.index) - 1), //SOUTH
+                ClaimManager.getInstance().getChunk(this.world.getName(), ChunkUtil.xOfChunkIndex(this.index) + 1, ChunkUtil.zOfChunkIndex(this.index)), //EAST
+                ClaimManager.getInstance().getChunk(this.world.getName(), ChunkUtil.xOfChunkIndex(this.index) - 1, ChunkUtil.zOfChunkIndex(this.index)), //WEST
         };
         //-
 

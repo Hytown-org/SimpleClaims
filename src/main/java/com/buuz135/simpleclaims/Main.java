@@ -157,7 +157,7 @@ public class Main extends JavaPlugin {
     @Override
     protected void start() {
         PAPIIntegration.register();
-        playtimeRewardTask = HytaleServer.SCHEDULED_EXECUTOR.scheduleAtFixedRate(() -> {
+        playtimeRewardTask = getTaskRegistry().scheduleAtFixedRate(() -> {
             try {
                 if (playtimeClaimRewardListener != null) {
                     playtimeClaimRewardListener.refreshOnlinePlayers();

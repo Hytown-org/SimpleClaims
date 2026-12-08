@@ -1,6 +1,7 @@
 package com.buuz135.simpleclaims.interactions;
 
 import com.buuz135.simpleclaims.util.ClaimActorResolver;
+import com.hypixel.hytale.server.core.universe.world.storage.ChunkGrid;
 import com.buuz135.simpleclaims.util.WorldBlocks;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.component.CommandBuffer;
@@ -22,9 +23,9 @@ public class ClaimChangeBlockInteraction extends ChangeBlockInteraction {
     public static final BuilderCodec<ClaimChangeBlockInteraction> CUSTOM_CODEC = BuilderCodec.builder(ClaimChangeBlockInteraction.class, ClaimChangeBlockInteraction::new, ChangeBlockInteraction.CODEC).build();
 
     @Override
-    protected void interactWithBlock(@NonNullDecl World world, @NonNullDecl CommandBuffer<EntityStore> commandBuffer, @NonNullDecl InteractionType type, @NonNullDecl InteractionContext context, @NullableDecl ItemStack heldItemStack, @NonNullDecl Vector3i targetBlock, @NonNullDecl CooldownHandler cooldownHandler) {
+    protected void interactWithBlock(@NonNullDecl World world, @NonNullDecl CommandBuffer<EntityStore> commandBuffer, @NonNullDecl InteractionType type, @NonNullDecl InteractionContext context, @NullableDecl ItemStack heldItemStack, @NonNullDecl ChunkGrid chunkGrid, @NonNullDecl Vector3i targetBlock, @NonNullDecl CooldownHandler cooldownHandler) {
         if (canBreakBlock(context, world, targetBlock)) {
-            super.interactWithBlock(world, commandBuffer, type, context, heldItemStack, targetBlock, cooldownHandler);
+            super.interactWithBlock(world, commandBuffer, type, context, heldItemStack, chunkGrid, targetBlock, cooldownHandler);
         } else {
             cancelInteraction(context);
         }
@@ -32,9 +33,9 @@ public class ClaimChangeBlockInteraction extends ChangeBlockInteraction {
     }
 
     @Override
-    protected void simulateInteractWithBlock(@NonNullDecl InteractionType type, @NonNullDecl InteractionContext context, @NullableDecl ItemStack itemInHand, @NonNullDecl World world, @NonNullDecl Vector3i targetBlock) {
+    protected void simulateInteractWithBlock(@NonNullDecl InteractionType type, @NonNullDecl InteractionContext context, @NullableDecl ItemStack itemInHand, @NonNullDecl World world, @NonNullDecl ChunkGrid chunkGrid, @NonNullDecl Vector3i targetBlock) {
         if (canBreakBlock(context, world, targetBlock)) {
-            super.simulateInteractWithBlock(type, context, itemInHand, world, targetBlock);
+            super.simulateInteractWithBlock(type, context, itemInHand, world, chunkGrid, targetBlock);
         } else {
             cancelInteraction(context);
         }
