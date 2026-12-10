@@ -121,7 +121,9 @@ public class CraftingUiQuantitiesSystem extends EntityTickingSystem<EntityStore>
             }
 
             lastInstalled.put(scw, ui);
-            map.put(scw.getId(), section.toPacket());
+            // No Netty channel on the QUICHE transport (Hytale 0.8 default): there is no per-connection
+            // packet cache to fill, and the section above is already claim-filtered.
+            if (map != null) map.put(scw.getId(), section.toPacket());
             lastHash.put(scw, hash);
             WindowReflection.invalidate(scw);
         }
