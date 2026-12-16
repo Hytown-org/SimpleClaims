@@ -1,5 +1,7 @@
 package com.buuz135.simpleclaims.gui;
 
+import com.buuz135.simpleclaims.claim.ChristmasIsland;
+
 import com.buuz135.simpleclaims.Main;
 import com.buuz135.simpleclaims.claim.ClaimManager;
 import com.buuz135.simpleclaims.claim.party.PartyOverrides;
@@ -64,6 +66,7 @@ public class ChunkInfoGui extends InteractiveCustomUIPage<ChunkInfoGui.ChunkInfo
             var button = actions[0];
             var x = Integer.parseInt(actions[1]);
             var z = Integer.parseInt(actions[2]);
+            if (ChristmasIsland.matches(dimension)) return;
             if (button.equals("LeftClicking")) {
                 if (isOp) {
                     var selectedPartyID = ClaimManager.getInstance().getAdminUsageParty().get(playerRef.getUuid());

@@ -1,5 +1,7 @@
 package com.buuz135.simpleclaims.interactions;
 
+import com.buuz135.simpleclaims.claim.ChristmasIsland;
+
 
 import com.buuz135.simpleclaims.Main;
 import com.hypixel.hytale.server.core.universe.world.storage.ChunkGrid;
@@ -37,7 +39,8 @@ public class ClaimUseBlockInteraction extends UseBlockInteraction {
 
     @Override
     protected void interactWithBlock(@NonNullDecl World world, @NonNullDecl CommandBuffer<EntityStore> commandBuffer, @NonNullDecl InteractionType type, @NonNullDecl InteractionContext context, @NullableDecl ItemStack itemInHand, @NonNullDecl ChunkGrid chunkGrid, @NonNullDecl Vector3i targetBlock, @NonNullDecl CooldownHandler cooldownHandler) {
-        if (type == InteractionType.Primary || type == InteractionType.Secondary) {
+        // On the island let the engine dispatch UseBlockEvent.Pre to InteractEventSystem.
+        if (ChristmasIsland.matches(world.getName()) || type == InteractionType.Primary || type == InteractionType.Secondary) {
             super.interactWithBlock(world, commandBuffer, type, context, itemInHand, chunkGrid, targetBlock, cooldownHandler);
             return;
         }
@@ -84,7 +87,8 @@ public class ClaimUseBlockInteraction extends UseBlockInteraction {
 
     @Override
     protected void simulateInteractWithBlock(@NonNullDecl InteractionType type, @NonNullDecl InteractionContext context, @NullableDecl ItemStack itemInHand, @NonNullDecl World world, @NonNullDecl ChunkGrid chunkGrid, @NonNullDecl Vector3i targetBlock) {
-        if (type == InteractionType.Primary || type == InteractionType.Secondary) {
+        // On the island let the engine dispatch UseBlockEvent.Pre to InteractEventSystem.
+        if (ChristmasIsland.matches(world.getName()) || type == InteractionType.Primary || type == InteractionType.Secondary) {
             super.simulateInteractWithBlock(type, context, itemInHand, world, chunkGrid, targetBlock);
             return;
         }

@@ -152,6 +152,9 @@ public class ClaimManager {
 
     public boolean isAllowedToInteract(UUID playerUUID, String dimension, int chunkX, int chunkZ, Predicate<PartyInfo> interactMethod, String permission) {
         if (playerUUID != null && adminOverrides.contains(playerUUID)) return true;
+        // Block edits, fluids, capture and crop tools all go through this gate.
+        // Entry, item collection and event-node use are handled separately.
+        if (ChristmasIsland.matches(dimension)) return "".equals(permission);
 
         var chunkInfo = getChunkRawCoords(dimension, chunkX, chunkZ);
         if (chunkInfo == null) return !Arrays.asList(Main.CONFIG.get().getFullWorldProtection()).contains(dimension);
@@ -201,6 +204,7 @@ public class ClaimManager {
     }
 
     public boolean canClaimInDimension(World world){
+        if (ChristmasIsland.matches(world.getName())) return false;
         if (world.getWorldConfig().isDeleteOnRemove()) return false;
         if (world.getName().contains("Gaia_Temple")) return false;
         if (Arrays.asList(Main.CONFIG.get().getWorldNameBlacklistForClaiming()).contains(world.getName())) return false;
@@ -219,7 +223,9 @@ public class ClaimManager {
         return this.getChunk(dimension, ChunkUtil.chunkCoordinate(blockX), ChunkUtil.chunkCoordinate(blockZ));
     }
 
+    @Nullable
     public ChunkInfo claimChunkBy(String dimension, int chunkX, int chunkZ, PartyInfo partyInfo, Player owner, PlayerRef playerRef) {
+        if (ChristmasIsland.matches(dimension)) return null;
         var chunkInfo = new ChunkInfo(partyInfo.getId(), chunkX, chunkZ);
         var chunkDimension = this.chunks.computeIfAbsent(dimension, k -> new HashMap<>());
         chunkDimension.put(ChunkInfo.formatCoordinates(chunkX, chunkZ), chunkInfo);
@@ -248,6 +254,7 @@ public class ClaimManager {
         return chunkInfo;
     }
 
+    @Nullable
     public ChunkInfo claimChunkByRawCoords(String dimension, int blockX, int blockZ, PartyInfo partyInfo, Player owner, PlayerRef playerRef) {
         return this.claimChunkBy(dimension, ChunkUtil.chunkCoordinate(blockX), ChunkUtil.chunkCoordinate(blockZ), partyInfo, owner, playerRef);
     }

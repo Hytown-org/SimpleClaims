@@ -92,6 +92,7 @@ public class ClaimChunkCommand extends AbstractAsyncCommand {
                         return;
                     }
                     var chunkInfo = ClaimManager.getInstance().claimChunkByRawCoords(player.getWorld().getName(), (int) playerRef.getTransform().getPosition().x(), (int) playerRef.getTransform().getPosition().z(), party, player, playerRef);
+                    if (chunkInfo == null) return;
                     ClaimManager.getInstance().queueMapUpdate(player.getWorld(), chunkInfo.getChunkX(), chunkInfo.getChunkZ());
                     playerRef.sendMessage(CommandMessages.CLAIMED);
                 }, world);

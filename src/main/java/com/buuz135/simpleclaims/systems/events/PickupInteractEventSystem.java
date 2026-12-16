@@ -1,5 +1,7 @@
 package com.buuz135.simpleclaims.systems.events;
 
+import com.buuz135.simpleclaims.claim.ChristmasIsland;
+
 import com.buuz135.simpleclaims.claim.ClaimManager;
 import com.buuz135.simpleclaims.claim.party.PartyInfo;
 import com.buuz135.simpleclaims.claim.party.PartyOverrides;
@@ -31,6 +33,7 @@ public class PickupInteractEventSystem extends EntityEventSystem<EntityStore, In
 
     @Override
     public void handle(final int index, @Nonnull final ArchetypeChunk<EntityStore> archetypeChunk, @Nonnull final Store<EntityStore> store, @Nonnull final CommandBuffer<EntityStore> commandBuffer, @Nonnull final InteractivelyPickupItemEvent event) {
+        if (ChristmasIsland.matches(store.getExternalData().getWorld().getName())) return;
         Ref<EntityStore> ref = archetypeChunk.getReferenceTo(index);
         Player player = store.getComponent(ref, Player.getComponentType());
         PlayerRef playerRef = store.getComponent(ref, PlayerRef.getComponentType());

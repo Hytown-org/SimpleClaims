@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "com.buuz135"
-version = "1.0.48"
+version = "1.0.49"
 description = "A chunk claiming and protection mod. Create parties, claim chunks, and protect your builds from other players."
 
 repositories {
@@ -12,6 +12,10 @@ repositories {
 }
 
 dependencies {
+    testImplementation(platform("org.junit:junit-bom:6.1.2"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+
     // Resolved via settings.gradle.kts includeBuild("../HytownCore").
     compileOnly(libs.hytown.nexus)
     compileOnly("net.luckperms:api:5.4")
@@ -25,4 +29,13 @@ dependencies {
 tasks.shadowJar {
     relocate("dev.unnm3d.codeclib", "com.buuz135.simpleclaims.libs.codeclib")
     mergeServiceFiles()
+}
+
+tasks.test {
+    useJUnitPlatform()
+}
+
+// Version is expanded in manifest.json even when no source resources change.
+tasks.processResources {
+    inputs.property("pluginVersion", project.version.toString())
 }

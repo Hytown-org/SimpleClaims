@@ -1,5 +1,7 @@
 package com.buuz135.simpleclaims.systems.events;
 
+import com.buuz135.simpleclaims.claim.ChristmasIsland;
+
 import com.buuz135.simpleclaims.Main;
 import com.buuz135.simpleclaims.claim.ClaimManager;
 import com.buuz135.simpleclaims.claim.party.PartyInfo;
@@ -51,6 +53,13 @@ public class InteractEventSystem extends EntityEventSystem<EntityStore, UseBlock
         Ref<EntityStore> ref = archetypeChunk.getReferenceTo(index);
         Player player = store.getComponent(ref, Player.getComponentType());
         PlayerRef playerRef = store.getComponent(ref, PlayerRef.getComponentType());
+        if (ChristmasIsland.matches(store.getExternalData().getWorld().getName())) {
+            var roots = event.getBlockType().getInteractions();
+            var use = roots == null ? null : roots.get(com.hypixel.hytale.protocol.InteractionType.Use);
+            boolean staff = playerRef != null && ClaimManager.getInstance().getAdminClaimOverrides().contains(playerRef.getUuid());
+            if (!ChristmasIsland.canUse(event.getBlockType().getId(), use, staff)) event.setCancelled(true);
+            return;
+        }
         Predicate<PartyInfo> defaultInteract = PartyInfo::isBlockInteractEnabled;
         String permission = PartyOverrides.PARTY_PROTECTION_INTERACT;
         var blockName = event.getBlockType().getId().toLowerCase(Locale.ROOT);

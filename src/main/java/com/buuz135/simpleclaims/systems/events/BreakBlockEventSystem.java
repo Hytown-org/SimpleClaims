@@ -1,5 +1,8 @@
 package com.buuz135.simpleclaims.systems.events;
 
+import com.buuz135.simpleclaims.claim.ChristmasIsland;
+import com.buuz135.simpleclaims.claim.ClaimManager;
+
 import com.buuz135.simpleclaims.util.ClaimActorResolver;
 import com.hypixel.hytale.component.ArchetypeChunk;
 import com.hypixel.hytale.component.CommandBuffer;
@@ -34,6 +37,16 @@ public class BreakBlockEventSystem extends EntityEventSystem<EntityStore, BreakB
         // For now, this fixes the issue of SimpleClaims not blocking breaks at all in Creative Mode.
         Ref<EntityStore> ref = archetypeChunk.getReferenceTo(index);
         var world = store.getExternalData().getWorld();
+        if (world != null && ChristmasIsland.matches(world.getName())) {
+            var actor = archetypeChunk.getComponent(index, PlayerRef.getComponentType());
+            boolean staff = actor != null && ClaimManager.getInstance().getAdminClaimOverrides().contains(actor.getUuid());
+            if (!ChristmasIsland.canMine(event.getBlockType().getId(), actor != null, staff)) event.setCancelled(true);
+            return;
+        }
+        // The extra NPC/projectile query terms below apply only to Christmas Island.
+        if (archetypeChunk.getComponent(index, PlayerRef.getComponentType()) == null
+                && archetypeChunk.getComponent(index, StandardPhysicsProvider.getComponentType()) == null
+                && archetypeChunk.getComponent(index, ProjectileComponent.getComponentType()) == null) return;
         var playerUuid = ClaimActorResolver.resolvePlayerUuid(ref, store);
         if (!ClaimActorResolver.isBlockBreakAllowed(playerUuid, world != null ? world.getName() : null, event.getTargetBlock().x(), event.getTargetBlock().z(), event.getBlockType().getId())) {
             event.setCancelled(true);
@@ -44,6 +57,8 @@ public class BreakBlockEventSystem extends EntityEventSystem<EntityStore, BreakB
     @Override
     public Query<EntityStore> getQuery() {
         return Query.or(
+            com.hypixel.hytale.server.npc.components.NPCComponent.getComponentType(),
+            com.hypixel.hytale.server.core.modules.projectile.component.Projectile.getComponentType(),
             PlayerRef.getComponentType(),
             StandardPhysicsProvider.getComponentType(),
             ProjectileComponent.getComponentType()

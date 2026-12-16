@@ -1,5 +1,7 @@
 package com.buuz135.simpleclaims.systems.events;
 
+import com.buuz135.simpleclaims.claim.ChristmasIsland;
+
 import com.buuz135.simpleclaims.Main;
 import com.buuz135.simpleclaims.claim.ClaimManager;
 import com.buuz135.simpleclaims.claim.party.PartyInfo;
@@ -36,6 +38,10 @@ public class GlobalBreakBlockEventSystem extends WorldEventSystem<EntityStore, B
 
         String worldName = world.getName();
         if (worldName == null) return;
+        if (ChristmasIsland.matches(worldName)) {
+            event.setCancelled(true);
+            return;
+        }
 
         var blockName = event.getBlockType().getId().toLowerCase(Locale.ROOT);
 

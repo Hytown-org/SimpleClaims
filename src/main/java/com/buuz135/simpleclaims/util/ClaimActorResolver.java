@@ -1,5 +1,7 @@
 package com.buuz135.simpleclaims.util;
 
+import com.buuz135.simpleclaims.claim.ChristmasIsland;
+
 import com.buuz135.simpleclaims.Main;
 import com.buuz135.simpleclaims.claim.ClaimManager;
 import com.buuz135.simpleclaims.claim.party.PartyInfo;
@@ -56,6 +58,9 @@ public final class ClaimActorResolver {
     }
 
     public static boolean isBlockBreakAllowed(@Nullable UUID playerUuid, @Nullable String worldName, int chunkX, int chunkZ, @Nonnull String blockId) {
+        if (ChristmasIsland.matches(worldName)) {
+            return playerUuid != null && ClaimManager.getInstance().getAdminClaimOverrides().contains(playerUuid);
+        }
         var blockName = blockId.toLowerCase(Locale.ROOT);
         for (String ignoredBlock : Main.CONFIG.get().getBlocksThatIgnoreInteractRestrictions()) {
             if (blockName.contains(ignoredBlock.toLowerCase(Locale.ROOT))) return true;
